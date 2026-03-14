@@ -1,8 +1,16 @@
+![License](https://img.shields.io/badge/license-MIT-green)
+![Delphi](https://img.shields.io/badge/Delphi-RAD%20Studio-red)
+![Build](https://img.shields.io/badge/build-stable-brightgreen)
+![Status](https://img.shields.io/badge/status-active-blue)
+
+<p align="center">
+  <img src="Assets/Logo.png" width="400">
+</p>
+
 # I18nForgeX
 
 
 
-\
 
 **Scan your code. Forge your translations. Generate your i18n files.**
 
