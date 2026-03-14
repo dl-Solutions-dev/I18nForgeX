@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{6A1B32AC-4FBF-4BFA-9155-F376A39732BE}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\AssetForge\src\AssetForge.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="src\cli\i18nForgeX.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\Composants\OfficeXML4d\Examples\Office4DDemo.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="AssetForge">
+        <MSBuild Projects="..\AssetForge\src\AssetForge.dproj"/>
+    </Target>
+    <Target Name="AssetForge:Clean">
+        <MSBuild Projects="..\AssetForge\src\AssetForge.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="AssetForge:Make">
+        <MSBuild Projects="..\AssetForge\src\AssetForge.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="i18nForgeX">
+        <MSBuild Projects="src\cli\i18nForgeX.dproj"/>
+    </Target>
+    <Target Name="i18nForgeX:Clean">
+        <MSBuild Projects="src\cli\i18nForgeX.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="i18nForgeX:Make">
+        <MSBuild Projects="src\cli\i18nForgeX.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Office4DDemo">
+        <MSBuild Projects="..\Composants\OfficeXML4d\Examples\Office4DDemo.dproj"/>
+    </Target>
+    <Target Name="Office4DDemo:Clean">
+        <MSBuild Projects="..\Composants\OfficeXML4d\Examples\Office4DDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Office4DDemo:Make">
+        <MSBuild Projects="..\Composants\OfficeXML4d\Examples\Office4DDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="AssetForge;i18nForgeX;Office4DDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="AssetForge:Clean;i18nForgeX:Clean;Office4DDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="AssetForge:Make;i18nForgeX:Make;Office4DDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

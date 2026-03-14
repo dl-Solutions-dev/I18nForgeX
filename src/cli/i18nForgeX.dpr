@@ -1,0 +1,53 @@
+program i18nForgeX;
+
+{$APPTYPE CONSOLE}
+
+{$R *.res}
+
+uses
+  System.SysUtils,
+  CommandLine in 'CommandLine.pas',
+  UProject in '..\core\UProject.pas',
+  uHTMLProcessor in '..\core\uHTMLProcessor.pas',
+  uMain in '..\core\uMain.pas',
+  uXlsProcessor in '..\core\uXlsProcessor.pas';
+
+begin
+  try
+    if ( TCommandLine.GetInstance.Ok ) then
+    begin
+      var LMain := TMain.Create;
+      try
+        case TCommandLine.GetInstance.Action of
+          actScan:
+            begin
+              LMain.Scan;
+            end;
+
+          actExportExcel:
+            begin
+              LMain.ExportExcel;
+            end;
+
+          actTranslate:
+            begin
+            end;
+
+          actBuildJson:
+            begin
+            end;
+        end;
+      finally
+        FreeAndNil( LMain );
+      end;
+    end;
+  except
+    on E: Exception do
+    begin
+      Writeln( E.ClassName, ': ', E.Message );
+
+      ExitCode := 1;
+    end;
+  end;
+end.
+
