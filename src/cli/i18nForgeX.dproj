@@ -193,7 +193,7 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
         <DCC_RemoteDebug>false</DCC_RemoteDebug>
-        <Debugger_RunParams>-p &quot;C:\Users\danyleblanc\Documents\DL-Projets\I18nForgeX\Examples\Test.i18x&quot; --Export-Excel</Debugger_RunParams>
+        <Debugger_RunParams>-p &quot;C:\Users\danyleblanc\Documents\DL-Projets\I18nForgeX\Examples\Test.i18x&quot; --Tranlate</Debugger_RunParams>
         <DCC_UnitSearchPath>..\..\..\Composants\HTML Parser;..\..\..\Composants\OfficeXML4d\Source\Excel;..\..\..\Composants\OfficeXML4d\Source\Common;..\..\..\Composants\OfficeXML4d\Source\Core;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>(vide)</Manifest_File>
@@ -214,6 +214,8 @@
         <DCCReference Include="..\core\uHTMLProcessor.pas"/>
         <DCCReference Include="..\core\uMain.pas"/>
         <DCCReference Include="..\core\uXlsProcessor.pas"/>
+        <DCCReference Include="..\core\uTranslateProcessor.pas"/>
+        <None Include="..\..\README.md"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -238,6 +240,8 @@
                     <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Composants Microsoft Office 2000 Sample Automation Server Wrapper</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Composants Microsoft Office XP Sample Automation Server Wrapper</Excluded_Packages>
                 </Excluded_Packages>
+                <WelcomePageFile Path="..\..\README.md"/>
+                <WelcomePageFolder/>
             </Delphi.Personality>
             <Deployment Version="5">
                 <DeployFile LocalName="$(BDS)\Redist\iossimulator\libcgunwind.1.0.dylib" Class="DependencyModule">
@@ -252,6 +256,12 @@
                 </DeployFile>
                 <DeployFile LocalName="$(BDS)\Redist\osx32\libcgunwind.1.0.dylib" Class="DependencyModule">
                     <Platform Name="OSX32">
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="..\..\README.md" Configuration="Debug" Class="ProjectFile">
+                    <Platform Name="Win32">
+                        <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>

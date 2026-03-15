@@ -10,7 +10,8 @@ uses
   UProject in '..\core\UProject.pas',
   uHTMLProcessor in '..\core\uHTMLProcessor.pas',
   uMain in '..\core\uMain.pas',
-  uXlsProcessor in '..\core\uXlsProcessor.pas';
+  uXlsProcessor in '..\core\uXlsProcessor.pas',
+  uTranslateProcessor in '..\core\uTranslateProcessor.pas';
 
 begin
   try
@@ -31,6 +32,7 @@ begin
 
           actTranslate:
             begin
+              LMain.Translate;
             end;
 
           actBuildJson:

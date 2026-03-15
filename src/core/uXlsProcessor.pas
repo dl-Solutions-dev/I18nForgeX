@@ -59,8 +59,8 @@ begin
 
       if ( LSheet.Cell[ 'A' + LLigne.ToString ].AsString = '' ) or ( aLanguages[ i ] = aDefaultLanguage ) then
       begin
-        LSheet.Cell[ 'A' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'i18nTag' ).AsString;
         LSheet.Cell[ 'B' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'Label' ).AsString;
+        LSheet.Cell[ 'A' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'i18nTag' ).AsString;
       end;
     end;
 

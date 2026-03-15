@@ -7,14 +7,14 @@ uses
   System.SysUtils,
   System.Zip,
   FireDAC.Stan.Intf,
-//  FireDAC.Stan.Option,
-//  FireDAC.Stan.Param,
-//  FireDAC.Stan.Error,
-//  FireDAC.DatS,
-//  FireDAC.Phys.Intf,
-//  FireDAC.DApt.Intf,
+  //  FireDAC.Stan.Option,
+  //  FireDAC.Stan.Param,
+  //  FireDAC.Stan.Error,
+  //  FireDAC.DatS,
+  //  FireDAC.Phys.Intf,
+  //  FireDAC.DApt.Intf,
   Data.DB,
-//  FireDAC.Comp.DataSet,
+  //  FireDAC.Comp.DataSet,
   FireDAC.Comp.Client;
 
 type
@@ -26,13 +26,17 @@ type
     FDictionnary: TFDMemTable;
     FFileName: string;
     FExcelFileName: string;
+    FDeepLUrl: string;
+    FDeepLKey: string;
 
     procedure SetLanguages( const Value: TArray<string> );
     procedure SetDefaultLanguage( const Value: string );
     procedure SetSourceFolder( const Value: string );
     procedure SetDictionnary( const Value: TFDMemTable );
     procedure SetFileName( const Value: string );
-    procedure SetExcelFileName(const Value: string);
+    procedure SetExcelFileName( const Value: string );
+    procedure SetDeepLKey( const Value: string );
+    procedure SetDeepLUrl( const Value: string );
   public
     constructor Create;
     destructor Destroy; override;
@@ -47,7 +51,9 @@ type
     property SourceFolder: string read FSourceFolder write SetSourceFolder;
     property Dictionnary: TFDMemTable read FDictionnary write SetDictionnary;
     property FileName: string read FFileName write SetFileName;
-    property ExcelFileName:string read FExcelFileName write SetExcelFileName;
+    property ExcelFileName: string read FExcelFileName write SetExcelFileName;
+    property DeepLUrl: string read FDeepLUrl write SetDeepLUrl;
+    property DeepLKey: string read FDeepLKey write SetDeepLKey;
   end;
 
 implementation
@@ -146,6 +152,18 @@ begin
           end;
           Result.ExcelFileName := LValue;
 
+          if not ( LJSONObject.TryGetValue<string>( 'deeplhost', LValue ) ) then
+          begin
+            LValue := '.';
+          end;
+          Result.DeepLUrl := LValue;
+
+          if not ( LJSONObject.TryGetValue<string>( 'deeplApiKey', LValue ) ) then
+          begin
+            LValue := '.';
+          end;
+          Result.DeepLKey := LValue;
+
           if LJSONObject.TryGetValue<TJSONArray>( 'languages', LLanguages ) then
           begin
             for var i := 0 to LLanguages.Count - 1 do
@@ -222,6 +240,16 @@ begin
   end;
 end;
 
+procedure TProject.SetDeepLKey( const Value: string );
+begin
+  FDeepLKey := Value;
+end;
+
+procedure TProject.SetDeepLUrl( const Value: string );
+begin
+  FDeepLUrl := Value;
+end;
+
 procedure TProject.SetDefaultLanguage( const Value: string );
 begin
   FDefaultLanguage := Value;
@@ -232,7 +260,7 @@ begin
   FDictionnary := Value;
 end;
 
-procedure TProject.SetExcelFileName(const Value: string);
+procedure TProject.SetExcelFileName( const Value: string );
 begin
   FExcelFileName := Value;
 end;

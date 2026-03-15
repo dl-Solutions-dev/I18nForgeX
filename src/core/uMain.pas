@@ -17,6 +17,7 @@ type
 
     procedure Scan;
     procedure ExportExcel;
+    procedure Translate;
   end;
 
 implementation
@@ -26,7 +27,9 @@ implementation
 uses
   System.IOUtils,
   CommandLine,
-  uHTMLProcessor, uXlsProcessor;
+  uHTMLProcessor,
+  uXlsProcessor,
+  uTranslateProcessor;
 
 constructor TMain.Create;
 begin
@@ -42,8 +45,8 @@ end;
 
 procedure TMain.ExportExcel;
 begin
-  var LXlsProcessor:=TXlsProcessor.Create;
-  LXlsProcessor.Generate(FProject.Dictionnary, FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage);
+  var LXlsProcessor := TXlsProcessor.Create;
+  LXlsProcessor.Generate( FProject.Dictionnary, FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage );
 end;
 
 procedure TMain.Scan;
@@ -76,6 +79,13 @@ begin
   end;
 
   FProject.SaveDictionnary;
+end;
+
+procedure TMain.Translate;
+begin
+  var LTranslateProcessor := TTranslateProcessor.Create;
+  LTranslateProcessor.TranslateFile( FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage, FProject.DeepLUrl,
+    FProject.DeepLKey );
 end;
 
 end.
