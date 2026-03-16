@@ -47,7 +47,7 @@ begin
         LSheet := FWorkbook.AddSheet( aLanguages[ i ] );
         LSheet.Cell[ 'A1' ].AsString := 'Key';
         LSheet.Cell[ 'B1' ].AsString := 'Value';
-        LSheet.Cell[ 'C1' ].AsString := 'Block';
+        LSheet.Cell[ 'C1' ].AsString := 'Status';
       end;
 
       var LLigne := 2;
@@ -59,8 +59,21 @@ begin
 
       if ( LSheet.Cell[ 'A' + LLigne.ToString ].AsString = '' ) or ( aLanguages[ i ] = aDefaultLanguage ) then
       begin
-        LSheet.Cell[ 'B' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'Label' ).AsString;
         LSheet.Cell[ 'A' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'i18nTag' ).AsString;
+
+        if ( aLanguages[ i ] = aDefaultLanguage ) then
+        begin
+          if ( LSheet.Cell[ 'B' + LLigne.ToString ].AsString = '' ) then
+          begin
+            LSheet.Cell[ 'B' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'Label' ).AsString;
+            LSheet.Cell[ 'C' + LLigne.ToString ].AsString := 'N'
+          end
+          else if ( LSheet.Cell[ 'B' + LLigne.ToString ].AsString <> aDictionnary.FieldByName( 'Label' ).AsString ) then
+          begin
+            LSheet.Cell[ 'B' + LLigne.ToString ].AsString := aDictionnary.FieldByName( 'Label' ).AsString;
+            LSheet.Cell[ 'C' + LLigne.ToString ].AsString := 'U'
+          end;
+        end;
       end;
     end;
 

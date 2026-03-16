@@ -91,19 +91,29 @@ begin
         var LTranslateSheet := LWorkbook.GetSheetByName( aLanguages[ i ] );
 
         var j := 2;
-        while ( LTranslateSheet.Cell[ 'A' + j.ToString ].AsString <> '' ) do
+        while ( LTranslateSheet.Cell[ 'A' + j.ToString ].AsString <> '' )  do
         begin
-          if ( LTranslateSheet.Cell[ 'C' + j.ToString ].AsString <> 'Y' ) then
+          if ( LDefaultLanguageSheet.Cell[ 'C' + j.ToString ].AsString <> 'T' ) and ( LTranslateSheet.Cell[ 'C' + j.ToString ].AsString <> 'B' ) then
           begin
-            LTranslateSheet.Cell[ 'B' + j.ToString ].AsString := Traduire( LDefaultLanguageSheet.Cell[ 'b' + j.ToString
-              ].AsString,
+            LTranslateSheet.Cell[ 'B' + j.ToString ].AsString := Traduire(
+              LDefaultLanguageSheet.Cell[ 'b' + j.ToString ].AsString,
               aDefaultLanguage,
               aLanguages[ i ],
               aAPIKey );
+
+            LTranslateSheet.Cell[ 'C' + j.ToString ].AsString := 'T'
           end;
           Inc( j );
         end;
       end;
+    end;
+
+    var j := 2;
+    while ( LDefaultLanguageSheet.Cell[ 'A' + j.ToString ].AsString <> '' ) do
+    begin
+      LDefaultLanguageSheet.Cell[ 'C' + j.ToString ].AsString := 'T';
+
+      inc( j );
     end;
 
     LWorkbook.SaveToFile( aXlsFile );
