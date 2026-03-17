@@ -193,7 +193,7 @@
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
         <DCC_RemoteDebug>false</DCC_RemoteDebug>
-        <Debugger_RunParams>-p &quot;C:\Users\danyleblanc\Documents\DL-Projets\I18nForgeX\Examples\Test.i18x&quot; --Tranlate</Debugger_RunParams>
+        <Debugger_RunParams>-p &quot;C:\Users\danyleblanc\Documents\DL-Projets\I18nForgeX\Examples\Test.i18x&quot; --Build-JSon</Debugger_RunParams>
         <DCC_UnitSearchPath>..\..\..\Composants\HTML Parser;..\..\..\Composants\OfficeXML4d\Source\Excel;..\..\..\Composants\OfficeXML4d\Source\Common;..\..\..\Composants\OfficeXML4d\Source\Core;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>(vide)</Manifest_File>
@@ -215,6 +215,7 @@
         <DCCReference Include="..\core\uMain.pas"/>
         <DCCReference Include="..\core\uXlsProcessor.pas"/>
         <DCCReference Include="..\core\uTranslateProcessor.pas"/>
+        <DCCReference Include="..\core\uJSonProcessor.pas"/>
         <None Include="..\..\README.md"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

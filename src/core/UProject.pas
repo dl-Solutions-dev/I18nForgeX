@@ -28,6 +28,7 @@ type
     FExcelFileName: string;
     FDeepLUrl: string;
     FDeepLKey: string;
+    FDestinationFolder: string;
 
     procedure SetLanguages( const Value: TArray<string> );
     procedure SetDefaultLanguage( const Value: string );
@@ -37,6 +38,7 @@ type
     procedure SetExcelFileName( const Value: string );
     procedure SetDeepLKey( const Value: string );
     procedure SetDeepLUrl( const Value: string );
+    procedure SetDestinationFolder(const Value: string);
   public
     constructor Create;
     destructor Destroy; override;
@@ -49,6 +51,7 @@ type
     property Languages: TArray<string> read FLanguages write SetLanguages;
     property DefaultLanguage: string read FDefaultLanguage write SetDefaultLanguage;
     property SourceFolder: string read FSourceFolder write SetSourceFolder;
+    property DestinationFolder:string read FDestinationFolder write SetDestinationFolder;
     property Dictionnary: TFDMemTable read FDictionnary write SetDictionnary;
     property FileName: string read FFileName write SetFileName;
     property ExcelFileName: string read FExcelFileName write SetExcelFileName;
@@ -145,6 +148,12 @@ begin
             LValue := '.';
           end;
           Result.SourceFolder := LValue;
+
+          if not ( LJSONObject.TryGetValue<string>( 'outputFolder', LValue ) ) then
+          begin
+            LValue := '.';
+          end;
+          Result.DestinationFolder := LValue;
 
           if not ( LJSONObject.TryGetValue<string>( 'excelFile', LValue ) ) then
           begin
@@ -253,6 +262,11 @@ end;
 procedure TProject.SetDefaultLanguage( const Value: string );
 begin
   FDefaultLanguage := Value;
+end;
+
+procedure TProject.SetDestinationFolder(const Value: string);
+begin
+  FDestinationFolder := Value;
 end;
 
 procedure TProject.SetDictionnary( const Value: TFDMemTable );

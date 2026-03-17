@@ -11,7 +11,8 @@ uses
   uHTMLProcessor in '..\core\uHTMLProcessor.pas',
   uMain in '..\core\uMain.pas',
   uXlsProcessor in '..\core\uXlsProcessor.pas',
-  uTranslateProcessor in '..\core\uTranslateProcessor.pas';
+  uTranslateProcessor in '..\core\uTranslateProcessor.pas',
+  uJSonProcessor in '..\core\uJSonProcessor.pas';
 
 begin
   try
@@ -37,6 +38,7 @@ begin
 
           actBuildJson:
             begin
+              LMain.Generate;
             end;
         end;
       finally

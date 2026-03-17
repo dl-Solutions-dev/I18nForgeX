@@ -18,6 +18,7 @@ type
     procedure Scan;
     procedure ExportExcel;
     procedure Translate;
+    procedure Generate;
   end;
 
 implementation
@@ -29,7 +30,7 @@ uses
   CommandLine,
   uHTMLProcessor,
   uXlsProcessor,
-  uTranslateProcessor;
+  uTranslateProcessor, uJSonProcessor;
 
 constructor TMain.Create;
 begin
@@ -47,6 +48,12 @@ procedure TMain.ExportExcel;
 begin
   var LXlsProcessor := TXlsProcessor.Create;
   LXlsProcessor.Generate( FProject.Dictionnary, FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage );
+end;
+
+procedure TMain.Generate;
+begin
+  var LJSonProcessor:=TJSonProcessor.Create;
+  LJSonProcessor.Generate(FProject.Languages, FProject.ExcelFileName, FProject.DestinationFolder)
 end;
 
 procedure TMain.Scan;
