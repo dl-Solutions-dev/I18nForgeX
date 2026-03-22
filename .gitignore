@@ -81,3 +81,6 @@ __recovery/
 # Boss dependency manager vendor folder https://github.com/HashLoad/boss
 modules/
 /Examples
+/src/cli/Win32
+/src/cli/Win64
+/src/gui/Win64

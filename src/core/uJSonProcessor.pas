@@ -17,7 +17,9 @@ implementation
 uses
   System.JSON,
   System.IOUtils,
-  Office4D.Excel;
+  Office4D.Excel,
+  Common.Logging,
+  UConsts;
 
 { TJSonProcessor }
 
@@ -31,6 +33,8 @@ begin
 
     for var i := 0 to High( aLanguages ) do
     begin
+      AddTrace( trInformation, 'Generation translation file for language ' + aLanguages[ i ] );
+
       var LDatasheet := LWorkbook.GetSheetByName( aLanguages[ i ] );
 
       var LJSon := TJSONObject.Create;
@@ -38,7 +42,13 @@ begin
         var j := 2;
         while ( LDatasheet.Cell[ 'A' + j.ToString ].AsString <> '' ) do
         begin
-          LJSon.AddPair( LDatasheet.Cell[ 'A' + j.ToString ].AsString, LDatasheet.Cell[ 'B' + j.ToString ].AsString );
+          if ( LDatasheet.Cell[ 'C' + j.ToString ].AsString <> NOT_USED ) then
+          begin
+            LJSon.AddPair( LDatasheet.Cell[ 'A' + j.ToString ].AsString, LDatasheet.Cell[ 'B' + j.ToString ].AsString );
+
+            AddTrace( trInformation, LDatasheet.Cell[ 'A' + j.ToString ].AsString + ' -> ' + LDatasheet.Cell[ 'B' + j.ToString
+              ].AsString )
+          end;
 
           Inc( j );
         end;

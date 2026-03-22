@@ -12,13 +12,16 @@ uses
   uMain in '..\core\uMain.pas',
   uXlsProcessor in '..\core\uXlsProcessor.pas',
   uTranslateProcessor in '..\core\uTranslateProcessor.pas',
-  uJSonProcessor in '..\core\uJSonProcessor.pas';
+  uJSonProcessor in '..\core\uJSonProcessor.pas',
+  Common.Logging,
+  UConsts in '..\core\UConsts.pas';
 
 begin
   try
     if ( TCommandLine.GetInstance.Ok ) then
     begin
       var LMain := TMain.Create;
+
       try
         case TCommandLine.GetInstance.Action of
           actScan:

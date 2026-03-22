@@ -23,7 +23,9 @@ uses
   System.Net.HttpClient,
   System.Net.URLClient,
   System.JSON,
-  Office4D.Excel;
+  Office4D.Excel,
+  Common.Logging,
+  UConsts;
 
 { TTranslateProcessor }
 
@@ -88,12 +90,15 @@ begin
     begin
       if ( aLanguages[ i ] <> aDefaultLanguage ) then
       begin
+        AddTrace( trInformation, 'Translation for language ' + aLanguages[ i ] );
+
         var LTranslateSheet := LWorkbook.GetSheetByName( aLanguages[ i ] );
 
         var j := 2;
-        while ( LTranslateSheet.Cell[ 'A' + j.ToString ].AsString <> '' )  do
+        while ( LTranslateSheet.Cell[ 'A' + j.ToString ].AsString <> '' ) do
         begin
-          if ( LDefaultLanguageSheet.Cell[ 'C' + j.ToString ].AsString <> 'T' ) and ( LTranslateSheet.Cell[ 'C' + j.ToString ].AsString <> 'B' ) then
+          if ( LDefaultLanguageSheet.Cell[ 'C' + j.ToString ].AsString <> 'T' ) and ( LTranslateSheet.Cell[ 'C' + j.ToString
+            ].AsString <> 'B' ) and ( LTranslateSheet.Cell[ 'C' + j.ToString ].AsString <> NOT_USED ) then
           begin
             LTranslateSheet.Cell[ 'B' + j.ToString ].AsString := Traduire(
               LDefaultLanguageSheet.Cell[ 'b' + j.ToString ].AsString,
@@ -101,7 +106,10 @@ begin
               aLanguages[ i ],
               aAPIKey );
 
-            LTranslateSheet.Cell[ 'C' + j.ToString ].AsString := 'T'
+            LTranslateSheet.Cell[ 'C' + j.ToString ].AsString := 'T';
+
+            AddTrace( trInformation, LTranslateSheet.Cell[ 'A' + j.ToString ].AsString + ' -> ' + LTranslateSheet.Cell[ 'B' +
+              j.ToString ].AsString )
           end;
           Inc( j );
         end;

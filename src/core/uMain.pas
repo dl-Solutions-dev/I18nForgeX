@@ -30,11 +30,15 @@ uses
   CommandLine,
   uHTMLProcessor,
   uXlsProcessor,
-  uTranslateProcessor, uJSonProcessor;
+  uTranslateProcessor,
+  uJSonProcessor,
+  common.Logging;
 
 constructor TMain.Create;
 begin
   FProject := TProject.Open( TCommandLine.GetInstance.ProjectFile );
+
+  InitializeTrace( trInformation, FProject.LogsFolder, 'i18nForceX', '', TCommandLine.GetInstance.ModeExecution );
 end;
 
 destructor TMain.Destroy;
@@ -46,18 +50,28 @@ end;
 
 procedure TMain.ExportExcel;
 begin
+  StartGroupLog( 'Excel Exportation' );
+
   var LXlsProcessor := TXlsProcessor.Create;
   LXlsProcessor.Generate( FProject.Dictionnary, FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage );
+
+  EndGroupLog( 'Excel Exportation' );
 end;
 
 procedure TMain.Generate;
 begin
-  var LJSonProcessor:=TJSonProcessor.Create;
-  LJSonProcessor.Generate(FProject.Languages, FProject.ExcelFileName, FProject.DestinationFolder)
+  StartGroupLog( 'i18n Files generation' );
+
+  var LJSonProcessor := TJSonProcessor.Create;
+  LJSonProcessor.Generate( FProject.Languages, FProject.ExcelFileName, FProject.DestinationFolder );
+
+  EndGroupLog( 'i18n Files generation' );
 end;
 
 procedure TMain.Scan;
 begin
+  StartGroupLog( 'HTML scan' );
+
   var LKeysList := TStringList.Create;
 
   var LFiles := TDirectory.GetFiles(
@@ -86,13 +100,19 @@ begin
   end;
 
   FProject.SaveDictionnary;
+
+  EndGroupLog( 'HTML scan' );
 end;
 
 procedure TMain.Translate;
 begin
+  StartGroupLog( 'Translation' );
+
   var LTranslateProcessor := TTranslateProcessor.Create;
   LTranslateProcessor.TranslateFile( FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage, FProject.DeepLUrl,
     FProject.DeepLKey );
+
+  EndGroupLog( 'Translation' );
 end;
 
 end.

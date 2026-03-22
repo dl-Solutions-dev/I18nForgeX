@@ -29,6 +29,8 @@ type
     FDeepLUrl: string;
     FDeepLKey: string;
     FDestinationFolder: string;
+    FLogsFolder: string;
+    FProjectName: string;
 
     procedure SetLanguages( const Value: TArray<string> );
     procedure SetDefaultLanguage( const Value: string );
@@ -39,6 +41,8 @@ type
     procedure SetDeepLKey( const Value: string );
     procedure SetDeepLUrl( const Value: string );
     procedure SetDestinationFolder(const Value: string);
+    procedure SetLogsFolder(const Value: string);
+    procedure SetProjectName(const Value: string);
   public
     constructor Create;
     destructor Destroy; override;
@@ -48,8 +52,10 @@ type
     procedure AddLanguage( aLanguage: string );
     procedure SaveDictionnary;
 
+    property ProjectName:string read FProjectName write SetProjectName;
     property Languages: TArray<string> read FLanguages write SetLanguages;
     property DefaultLanguage: string read FDefaultLanguage write SetDefaultLanguage;
+    property LogsFolder:string read FLogsFolder write SetLogsFolder;
     property SourceFolder: string read FSourceFolder write SetSourceFolder;
     property DestinationFolder:string read FDestinationFolder write SetDestinationFolder;
     property Dictionnary: TFDMemTable read FDictionnary write SetDictionnary;
@@ -154,6 +160,12 @@ begin
             LValue := '.';
           end;
           Result.DestinationFolder := LValue;
+
+          if not ( LJSONObject.TryGetValue<string>( 'logsFolder', LValue ) ) then
+          begin
+            LValue := '.';
+          end;
+          Result.LogsFolder := LValue;
 
           if not ( LJSONObject.TryGetValue<string>( 'excelFile', LValue ) ) then
           begin
@@ -287,6 +299,16 @@ end;
 procedure TProject.SetLanguages( const Value: TArray<string> );
 begin
   FLanguages := Value;
+end;
+
+procedure TProject.SetLogsFolder(const Value: string);
+begin
+  FLogsFolder := Value;
+end;
+
+procedure TProject.SetProjectName(const Value: string);
+begin
+  FProjectName := Value;
 end;
 
 procedure TProject.SetSourceFolder( const Value: string );

@@ -12,6 +12,9 @@
         <Projects Include="..\Composants\OfficeXML4d\Examples\Office4DDemo.dproj">
             <Dependencies/>
         </Projects>
+        <Projects Include="src\gui\i18nForgeXManager.dproj">
+            <Dependencies/>
+        </Projects>
     </ItemGroup>
     <ProjectExtensions>
         <Borland.Personality>Default.Personality.12</Borland.Personality>
@@ -47,14 +50,23 @@
     <Target Name="Office4DDemo:Make">
         <MSBuild Projects="..\Composants\OfficeXML4d\Examples\Office4DDemo.dproj" Targets="Make"/>
     </Target>
+    <Target Name="i18nForgeXManager">
+        <MSBuild Projects="src\gui\i18nForgeXManager.dproj"/>
+    </Target>
+    <Target Name="i18nForgeXManager:Clean">
+        <MSBuild Projects="src\gui\i18nForgeXManager.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="i18nForgeXManager:Make">
+        <MSBuild Projects="src\gui\i18nForgeXManager.dproj" Targets="Make"/>
+    </Target>
     <Target Name="Build">
-        <CallTarget Targets="AssetForge;i18nForgeX;Office4DDemo"/>
+        <CallTarget Targets="AssetForge;i18nForgeX;Office4DDemo;i18nForgeXManager"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="AssetForge:Clean;i18nForgeX:Clean;Office4DDemo:Clean"/>
+        <CallTarget Targets="AssetForge:Clean;i18nForgeX:Clean;Office4DDemo:Clean;i18nForgeXManager:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="AssetForge:Make;i18nForgeX:Make;Office4DDemo:Make"/>
+        <CallTarget Targets="AssetForge:Make;i18nForgeX:Make;Office4DDemo:Make;i18nForgeXManager:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

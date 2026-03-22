@@ -4,7 +4,8 @@ interface
 
 uses
   System.Classes,
-  System.SysUtils;
+  System.SysUtils,
+  Common.Logging;
 
 type
   TActions = ( actNone, actScan, actExportExcel, actTranslate, actBuildJson );
@@ -14,6 +15,7 @@ type
     FProjectFile: string;
     FErrors: TArray<string>;
     FAction: TActions;
+    FModeExecution: TModesExecution;
 
     class var FInstance: TCommandLine;
 
@@ -34,6 +36,7 @@ type
 
     property ProjectFile: string read FProjectFile;
     property Action: TActions read FAction;
+    property ModeExecution: TModesExecution read FModeExecution;
   end;
 
 implementation
@@ -88,6 +91,13 @@ begin
     AddError( 'missing action name' );
 
     LShowHelp := True;
+  end;
+
+  FModeExecution := meCli;
+
+  if FindSwitch( '--ci', LValue ) then
+  begin
+    FModeExecution := meCiCd
   end;
 
   if LShowHelp then
