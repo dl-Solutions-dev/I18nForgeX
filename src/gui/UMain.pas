@@ -68,16 +68,45 @@ type
     SvgLogsOutput: TSkSvg;
     LytBottomProject: TLayout;
     SvgSaveProject: TSkSvg;
+    dlgSave: TSaveDialog;
+    dlgOpen: TOpenDialog;
+    SvgSettings: TSkSvg;
+    SvgCancel: TSkSvg;
+    SvgScan: TSkSvg;
+    SvgArrow1: TSkSvg;
+    SvgExcel: TSkSvg;
+    SvgTranslate: TSkSvg;
+    SvgJSON: TSkSvg;
+    SvgArrow2: TSkSvg;
+    SvgArrow3: TSkSvg;
+    LblScan: TSkLabel;
+    LblGenerateExcel: TSkLabel;
+    LblTraduction: TSkLabel;
+    LblGenerateJSon: TSkLabel;
+    RctRunScan: TRectangle;
+    LblRunScan: TLabel;
+    RctRunExcel: TRectangle;
+    LblRunExcel: TLabel;
+    RctRunTranslate: TRectangle;
+    LblRunTranslate: TLabel;
+    RctRunJSon: TRectangle;
+    LblRunJSon: TLabel;
+    RctRunAll: TRectangle;
+    LblRunAll: TLabel;
 
-    procedure Button1Click( Sender: TObject );
     procedure FormCreate( Sender: TObject );
     procedure LsbLanguagesClick( Sender: TObject );
+    procedure RctRunMouseEnter( Sender: TObject );
+    procedure RctRunMouseLeave( Sender: TObject );
     procedure SvgSaveProjectClick( Sender: TObject );
     procedure SvgAddClick( Sender: TObject );
+    procedure SvgCancelClick( Sender: TObject );
     procedure SvgExitClick( Sender: TObject );
     procedure SvgLogsOutputClick( Sender: TObject );
+    procedure SvgOpenClick( Sender: TObject );
     procedure SvgOpenHtmlFolderClick( Sender: TObject );
     procedure SvgOutputFolderClick( Sender: TObject );
+    procedure SvgSettingsClick( Sender: TObject );
     procedure SvgXlsFolderClick( Sender: TObject );
   private
     { Déclarations privées }
@@ -85,9 +114,11 @@ type
     FNewProject: Boolean;
     FProject: TProject;
 
+    procedure ChangeState( aState: Boolean );
     function SaisieOK: Boolean;
 
     procedure TranslateForm;
+    procedure LoadParametersForm;
   public
     { Déclarations publiques }
   end;
@@ -101,13 +132,19 @@ implementation
 
 uses
   System.JSON,
+  System.Generics.Collections,
   uConfig,
   uLang;
 
-procedure TfrmMain.Button1Click( Sender: TObject );
+procedure TfrmMain.ChangeState( aState: Boolean );
 begin
-  AniAppear.Inverse := True;
-  AniAppear.Start;
+  SvgSettings.Enabled := aState;
+
+  RctRunScan.Enabled := aState;
+  RctRunExcel.Enabled := aState;
+  RctRunTranslate.Enabled := aState;
+  RctRunJSon.Enabled := aState;
+  RctRunAll.Enabled := aState;
 end;
 
 procedure TfrmMain.FormCreate( Sender: TObject );
@@ -117,6 +154,8 @@ begin
   RctProjectParams.Width := 0;
 
   TranslateForm;
+
+  ChangeState( False );
 end;
 
 procedure TfrmMain.TranslateForm;
@@ -167,6 +206,38 @@ begin
   end;
 end;
 
+procedure TfrmMain.LoadParametersForm;
+begin
+  FProject.ProjectFileName := dlgOpen.FileName;
+
+  EdtProjectName.Text := FProject.ProjectName;
+  EdtHtmlFolder.Text := FProject.SourceFolder;
+
+  for var j := 0 to LsbLanguages.Items.Count - 1 do
+  begin
+    LsbLanguages.ItemByIndex( j ).ItemData.Accessory := TListBoxItemData.TAccessory.aNone;
+  end;
+
+  for var i := 0 to High( FProject.Languages ) do
+  begin
+    for var j := 0 to LsbLanguages.Items.Count - 1 do
+    begin
+      if ( LsbLanguages.ItemByIndex( j ).TagString = FProject.Languages[ i ] ) then
+      begin
+        LsbLanguages.ItemByIndex( j ).ItemData.Accessory := TListBoxItemData.TAccessory.aCheckmark;
+      end;
+    end;
+  end;
+
+  CbxDefaultLanguage.ItemIndex := TArray.IndexOf<string>( FLanguageCodes, FProject.DefaultLanguage );
+
+  EdtXlsFolder.Text := FProject.ExcelFileName;
+  EdtURL.Text := FProject.DeepLUrl;
+  EdtAPIKey.Text := FProject.DeepLKey;
+  EdtOutputFolder.Text := FProject.DestinationFolder;
+  EdtLogsOutput.Text := FProject.LogsFolder;
+end;
+
 procedure TfrmMain.LsbLanguagesClick( Sender: TObject );
 begin
   if ( ( sender as TListBoxItem ).ItemData.Accessory = TListBoxItemData.TAccessory.aNone ) then
@@ -179,6 +250,18 @@ begin
     ( sender as TListBoxItem ).ItemData.Accessory := TListBoxItemData.TAccessory.aNone;
     ( sender as TListBoxItem ).IsChecked := False;
   end;
+end;
+
+procedure TfrmMain.RctRunMouseEnter( Sender: TObject );
+begin
+  ( Sender as TRectangle ).Fill.Color := TAlphaColorRec.Cornflowerblue;
+  ( ( Sender as TRectangle ).Children[ 0 ] as TLabel ).FontColor := TAlphaColors.White;
+end;
+
+procedure TfrmMain.RctRunMouseLeave( Sender: TObject );
+begin
+  ( Sender as TRectangle ).Fill.Color := TAlphaColorRec.White;
+  ( ( Sender as TRectangle ).Children[ 0 ] as TLabel ).FontColor := TAlphaColors.Cornflowerblue;
 end;
 
 function TfrmMain.SaisieOK: Boolean;
@@ -196,12 +279,13 @@ end;
 
 procedure TfrmMain.SvgSaveProjectClick( Sender: TObject );
 begin
-  if SaisieOK then
+  if SaisieOK and ( not ( FNewProject ) or dlgSave.Execute ) then
   begin
     if FNewProject then
     begin
       FreeAndNil( FProject );
       FProject := TProject.Create;
+      FProject.ProjectFileName := dlgSave.FileName;
     end;
 
     FProject.ProjectName := EdtProjectName.Text;
@@ -227,6 +311,15 @@ begin
     FProject.DeepLKey := EdtAPIKey.Text;
     FProject.DestinationFolder := EdtOutputFolder.Text;
     FProject.LogsFolder := EdtLogsOutput.Text;
+
+    FProject.SaveProject;
+
+    AniAppear.Inverse := True;
+    AniAppear.Start;
+
+    RctProjectParams.Visible := False;
+
+    ChangeState( True );
   end;
 end;
 
@@ -234,7 +327,20 @@ procedure TfrmMain.SvgAddClick( Sender: TObject );
 begin
   FNewProject := True;
 
+  RctProjectParams.Visible := True;
+
   AniAppear.Inverse := False;
+  AniAppear.Start;
+end;
+
+procedure TfrmMain.SvgCancelClick( Sender: TObject );
+begin
+  if FNewProject then
+  begin
+    FreeAndNil( FProject );
+  end;
+
+  AniAppear.Inverse := True;
   AniAppear.Start;
 end;
 
@@ -250,6 +356,25 @@ begin
   SelectDirectory( LblLogsFolder.Text, '', LDirectory );
 
   EdtLogsOutput.Text := LDirectory;
+end;
+
+procedure TfrmMain.SvgOpenClick( Sender: TObject );
+begin
+  if dlgOpen.Execute then
+  begin
+    FNewProject := False;
+
+    FProject := TProject.Open( dlgOpen.FileName );
+
+    LoadParametersForm;
+
+    RctProjectParams.Visible := True;
+
+    AniAppear.Inverse := False;
+    AniAppear.Start;
+
+    ChangeState( True );
+  end;
 end;
 
 procedure TfrmMain.SvgOpenHtmlFolderClick( Sender: TObject );
@@ -268,6 +393,16 @@ begin
   SelectDirectory( LblOutputFolder.Text, '', LDirectory );
 
   EdtOutputFolder.Text := LDirectory;
+end;
+
+procedure TfrmMain.SvgSettingsClick( Sender: TObject );
+begin
+  LoadParametersForm;
+
+  RctProjectParams.Visible := True;
+
+  AniAppear.Inverse := False;
+  AniAppear.Start;
 end;
 
 procedure TfrmMain.SvgXlsFolderClick( Sender: TObject );

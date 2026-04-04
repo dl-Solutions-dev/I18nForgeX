@@ -4,10 +4,16 @@ uses
   System.StartUpCopy,
   FMX.Forms,
   FMX.Skia,
-  UMain in 'UMain.pas' {frmMain},
-  uLang in '..\core\uLang.pas',
+  UfrmMain in 'UfrmMain.pas' {frmMain},
   uConfig in '..\core\uConfig.pas',
-  UProject in '..\core\UProject.pas';
+  UProject in '..\core\UProject.pas',
+  UConsts in '..\core\UConsts.pas',
+  uHTMLProcessor in '..\core\uHTMLProcessor.pas',
+  uJSonProcessor in '..\core\uJSonProcessor.pas',
+  uLang in '..\core\uLang.pas',
+  uMain in '..\core\uMain.pas',
+  uXlsProcessor in '..\core\uXlsProcessor.pas',
+  uTranslateProcessor in '..\core\uTranslateProcessor.pas';
 
 {$R *.res}
 

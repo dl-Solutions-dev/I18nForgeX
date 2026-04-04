@@ -20,32 +20,36 @@ begin
   try
     if ( TCommandLine.GetInstance.Ok ) then
     begin
-      var LMain := TMain.Create;
+      var LProject := TProject.Open( TCommandLine.GetInstance.ProjectFile );
+      if Assigned( LProject ) then
+      begin
+        var LMain := TMain.Create( LProject, TCommandLine.GetInstance.ModeExecution );
 
-      try
-        case TCommandLine.GetInstance.Action of
-          actScan:
-            begin
-              LMain.Scan;
-            end;
+        try
+          case TCommandLine.GetInstance.Action of
+            actScan:
+              begin
+                LMain.Scan;
+              end;
 
-          actExportExcel:
-            begin
-              LMain.ExportExcel;
-            end;
+            actExportExcel:
+              begin
+                LMain.ExportExcel;
+              end;
 
-          actTranslate:
-            begin
-              LMain.Translate;
-            end;
+            actTranslate:
+              begin
+                LMain.Translate;
+              end;
 
-          actBuildJson:
-            begin
-              LMain.Generate;
-            end;
+            actBuildJson:
+              begin
+                LMain.Generate;
+              end;
+          end;
+        finally
+          FreeAndNil( LMain );
         end;
-      finally
-        FreeAndNil( LMain );
       end;
     end;
   except

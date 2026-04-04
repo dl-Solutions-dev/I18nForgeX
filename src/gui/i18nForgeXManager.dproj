@@ -291,7 +291,7 @@
     <PropertyGroup Condition="'$(Cfg_1_Win64)'!=''">
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <DCC_DcuOutput>.\$(Platform)\$(Config)\dcu</DCC_DcuOutput>
-        <DCC_UnitSearchPath>C:\Users\danyleblanc\Documents\DL-Projets\Common-Libs;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
+        <DCC_UnitSearchPath>C:\Users\danyleblanc\Documents\DL-Projets\Common-Libs;..\..\..\Composants\HTML Parser;..\..\..\Composants\OfficeXML4d\Source\Excel;..\..\..\Composants\OfficeXML4d\Source\Common;..\..\..\Composants\OfficeXML4d\Source\Core;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
     </PropertyGroup>
@@ -311,13 +311,19 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="UMain.pas">
+        <DCCReference Include="UfrmMain.pas">
             <Form>frmMain</Form>
             <FormType>fmx</FormType>
         </DCCReference>
-        <DCCReference Include="..\core\uLang.pas"/>
         <DCCReference Include="..\core\uConfig.pas"/>
         <DCCReference Include="..\core\UProject.pas"/>
+        <DCCReference Include="..\core\UConsts.pas"/>
+        <DCCReference Include="..\core\uHTMLProcessor.pas"/>
+        <DCCReference Include="..\core\uJSonProcessor.pas"/>
+        <DCCReference Include="..\core\uLang.pas"/>
+        <DCCReference Include="..\core\uMain.pas"/>
+        <DCCReference Include="..\core\uXlsProcessor.pas"/>
+        <DCCReference Include="..\core\uTranslateProcessor.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

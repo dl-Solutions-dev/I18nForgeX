@@ -5,6 +5,7 @@ interface
 uses
   System.Classes,
   System.SysUtils,
+  Common.Logging,
   UProject;
 
 type
@@ -12,13 +13,13 @@ type
   private
     FProject: TProject;
   public
-    constructor Create;
+    constructor Create( aProject: TProject; aModeExecution: TModesExecution );
     destructor Destroy; override;
 
-    procedure Scan;
-    procedure ExportExcel;
-    procedure Translate;
-    procedure Generate;
+    function Scan: Boolean;
+    function ExportExcel: Boolean;
+    function Translate: Boolean;
+    function Generate: Boolean;
   end;
 
 implementation
@@ -27,18 +28,16 @@ implementation
 
 uses
   System.IOUtils,
-  CommandLine,
   uHTMLProcessor,
   uXlsProcessor,
   uTranslateProcessor,
-  uJSonProcessor,
-  common.Logging;
+  uJSonProcessor;
 
-constructor TMain.Create;
+constructor TMain.Create( aProject: TProject; aModeExecution: TModesExecution );
 begin
-  FProject := TProject.Open( TCommandLine.GetInstance.ProjectFile );
+  FProject := aProject;
 
-  InitializeTrace( trInformation, FProject.LogsFolder, 'i18nForceX', '', TCommandLine.GetInstance.ModeExecution );
+//  InitializeTrace( trInformation, FProject.LogsFolder, 'i18nForceX', '', aModeExecution );
 end;
 
 destructor TMain.Destroy;
@@ -48,28 +47,55 @@ begin
   inherited;
 end;
 
-procedure TMain.ExportExcel;
+function TMain.ExportExcel: Boolean;
 begin
+  Result := True;
+
   StartGroupLog( 'Excel Exportation' );
 
   var LXlsProcessor := TXlsProcessor.Create;
-  LXlsProcessor.Generate( FProject.Dictionnary, FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage );
+  try
+    LXlsProcessor.Generate( FProject.Dictionnary, FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage );
+    FreeAndNil( LXlsProcessor );
+  except
+    on e: Exception do
+    begin
+      Result := False;
+      AddTrace( trErreur, 'Excel exportation error ' + e.Message );
+      FreeAndNil( LXlsProcessor );
+    end;
+  end;
 
   EndGroupLog( 'Excel Exportation' );
 end;
 
-procedure TMain.Generate;
+function TMain.Generate: Boolean;
 begin
+  Result := True;
+
   StartGroupLog( 'i18n Files generation' );
 
   var LJSonProcessor := TJSonProcessor.Create;
-  LJSonProcessor.Generate( FProject.Languages, FProject.ExcelFileName, FProject.DestinationFolder );
+  try
+    LJSonProcessor.Generate( FProject.Languages, FProject.ExcelFileName, FProject.DestinationFolder );
+
+    FreeAndNil( LJSonProcessor );
+  except
+    on e: Exception do
+    begin
+      Result := False;
+      AddTrace( trErreur, 'Generation error : ' + e.Message );
+      FreeAndNil( LJSonProcessor );
+    end;
+  end;
 
   EndGroupLog( 'i18n Files generation' );
 end;
 
-procedure TMain.Scan;
+function TMain.Scan: Boolean;
 begin
+  Result := True;
+
   StartGroupLog( 'HTML scan' );
 
   var LKeysList := TStringList.Create;
@@ -87,30 +113,57 @@ begin
       var LKeysInFile := LHTMLProcessor.ExtractAttributes( LFileName );
       LKeysList.AddStrings( LKeysInFile );
       FreeAndNil( LKeysInFile );
-    finally
       FreeAndNil( LHTMLProcessor );
+    except
+      on e: Exception do
+      begin
+        Result := False;
+        AddTrace( trErreur, 'Scan error : ' + e.Message );
+        FreeAndNil( LHTMLProcessor );
+      end;
     end;
   end;
 
-  FProject.Dictionnary.EmptyDataSet;
+  try
+    FProject.Dictionnary.EmptyDataSet;
 
-  for var i := 0 to LKeysList.Count - 1 do
-  begin
-    FProject.Dictionnary.AppendRecord( [ LKeysList.Names[ i ], LKeysList.ValueFromIndex[ i ] ] );
+    for var i := 0 to LKeysList.Count - 1 do
+    begin
+      FProject.Dictionnary.AppendRecord( [ LKeysList.Names[ i ], LKeysList.ValueFromIndex[ i ] ] );
+    end;
+
+    FProject.SaveDictionnary;
+  except
+    on e: Exception do
+    begin
+      Result := False;
+      AddTrace( trErreur, 'Create dictionnary error : ' + e.Message );
+    end;
   end;
-
-  FProject.SaveDictionnary;
 
   EndGroupLog( 'HTML scan' );
 end;
 
-procedure TMain.Translate;
+function TMain.Translate: Boolean;
 begin
+  Result := True;
+
   StartGroupLog( 'Translation' );
 
   var LTranslateProcessor := TTranslateProcessor.Create;
-  LTranslateProcessor.TranslateFile( FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage, FProject.DeepLUrl,
-    FProject.DeepLKey );
+  try
+    LTranslateProcessor.TranslateFile( FProject.ExcelFileName, FProject.Languages, FProject.DefaultLanguage, FProject.DeepLUrl,
+      FProject.DeepLKey );
+
+    FreeAndNil( LTranslateProcessor );
+  except
+    on e: Exception do
+    begin
+      Result := False;
+      AddTrace( trErreur, 'Translation error ' + e.Message );
+      FreeAndNil( LTranslateProcessor );
+    end;
+  end;
 
   EndGroupLog( 'Translation' );
 end;
